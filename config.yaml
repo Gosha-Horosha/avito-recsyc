@@ -1,0 +1,40 @@
+# Пути (запуск из submission/)
+data_dir: ../public_dataset
+artifacts_dir: ../artifacts
+submissions_dir: ../submissions
+
+# Время: меньше event_time_offset_us = позже; таргет = ftm в 24ч после anchor
+target_window_us: 86400000000
+
+# Анти-ликаж: матрицы считаем только по событиям раньше последних 6 дней (val-период)
+matrix_cutoff_days: 6
+
+# Co-visitation
+cov_user_chunk: 100000
+pair_skip: 2
+topk_neighbors: 200
+windows:
+  session: {gap_us: 1800000000, tau_us: 900000000}
+  day:     {gap_us: 86400000000, tau_us: 21600000000}
+
+# Кандидаты
+n_candidates: 100
+user_hist_items: 20
+segment_pop_top: 200
+batch_requests: 25000
+batch_features: 10000
+batch_submit: 5000
+
+# Обучение на срезах истории
+train_users: 200000
+train_anchors: 2000000
+max_train_requests: 100000   # лимит для памяти
+val_frac: 0.2
+seed: 42
+catboost:
+  iterations: 300
+  learning_rate: 0.1
+  depth: 6
+  early_stopping_rounds: 50
+
+top_k: 10

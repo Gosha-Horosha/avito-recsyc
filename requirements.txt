@@ -1,0 +1,6 @@
+pandas
+polars
+pyarrow
+catboost
+scikit-learn
+jupyter
